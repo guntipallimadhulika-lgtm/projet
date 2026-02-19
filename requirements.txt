@@ -1,0 +1,8 @@
+Flask==3.0.0
+Flask-Login==0.6.3
+Flask-Mail==0.9.1
+opencv-python==4.8.1.78
+Pillow==10.0.1
+numpy==1.26.0
+groq==0.4.2
+python-dotenv==1.0.0

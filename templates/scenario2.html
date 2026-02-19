@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% block title %}VIRTUAL STUDIO | CHROMASTYLE{% endblock %}
+{% block content %}
+<section class="bg-section"
+    style="background-image: url('https://images.unsplash.com/photo-1673377441728-23e984e70521?q=80&w=3391&auto=format&fit=crop'); min-height: 100vh; padding-top: 120px;">
+    <div class="studio-container reveal">
+        <div class="glass-card-studio" style="max-width: 1000px;">
+            <header
+                style="margin-bottom: 50px; border-bottom: 1px solid var(--glass-border); padding-bottom: 30px; display: flex; justify-content: space-between; align-items: flex-end;">
+                <div>
+                    <span class="section-tag"
+                        style="background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; letter-spacing: 4px;">EXPERIENCE
+                        02 / AR STUDIO</span>
+                    <h1
+                        style="font-family: 'Syne', sans-serif; font-size: 4rem; letter-spacing: -3px; line-height: 0.9; margin: 15px 0;">
+                        VIRTUAL <br>DRIP.</h1>
+                </div>
+                <div style="text-align: right;">
+                    <p style="opacity: 0.4; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;">
+                        Real-time Render / v1.0</p>
+                </div>
+            </header>
+
+            <div class="mirror-viewport"
+                style="position: relative; border: 1px solid var(--glass-border); background: #000; overflow: hidden; height: 60vh;">
+                <!-- Camera Feed Mock/Placeholder -->
+                <div id="camera-placeholder"
+                    style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                    <div class="pulse-ring"></div>
+                    <p
+                        style="font-family: 'Syne', sans-serif; letter-spacing: 3px; font-size: 0.8rem; margin-top: 30px; opacity: 0.5;">
+                        INITIALIZING LENS...</p>
+                    <button class="dark-btn" onclick="startCamera()"
+                        style="margin-top: 30px; border-radius: 100px; padding: 15px 40px; font-weight: 800; border: 1px solid var(--ivory); color: var(--ivory); background: transparent;">ACTIVATE
+                        CAMERA</button>
+                </div>
+
+                <video id="webcam" autoplay playsinline
+                    style="display: none; width: 100%; height: 100%; object-fit: cover;"></video>
+
+                <!-- AR Overlay Mock -->
+                <div id="ar-overlay"
+                    style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;">
+                    <div class="scan-line"></div>
+                    <div
+                        style="position: absolute; bottom: 40px; right: 40px; background: rgba(0,0,0,0.6); padding: 15px 25px; border: 1px solid var(--electric-indigo); pointer-events: auto;">
+                        <span
+                            style="font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.5; display: block; margin-bottom: 5px;">Aesthetic
+                            Detected</span>
+                        <p style="font-weight: 800; color: var(--electric-indigo);">URBAN MINIMALISM</p>
+                    </div>
+                </div>
+            </div>
+
+            <footer style="margin-top: 50px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                <div class="control-card">
+                    <label>SILHOUETTE</label>
+                    <select>
+                        <option>Oversized Blazer</option>
+                        <option>Structured Coat</option>
+                        <option>Streetwear Hoodie</option>
+                    </select>
+                </div>
+                <div class="control-card">
+                    <label>FABRIC DNA</label>
+                    <select>
+                        <option>Italian Wool</option>
+                        <option>Technical Nylon</option>
+                        <option>Organic Canvas</option>
+                    </select>
+                </div>
+                <div class="control-card">
+                    <label>PALETTE</label>
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <div style="width: 20px; height: 20px; background: #E5E5E5; border-radius: 50%;"></div>
+                        <div style="width: 20px; height: 20px; background: #1A1A1A; border-radius: 50%;"></div>
+                        <div style="width: 20px; height: 20px; background: #6366f1; border-radius: 50%;"></div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+</section>
+
+<style>
+    .studio-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .glass-card-studio {
+        background: rgba(0, 0, 0, 0.9);
+        backdrop-filter: blur(50px);
+        border: 1px solid var(--glass-border);
+        padding: 60px;
+        box-shadow: 0 100px 200px rgba(0, 0, 0, 0.9);
+    }
+
+    .pulse-ring {
+        width: 60px;
+        height: 60px;
+        border: 2px solid var(--electric-indigo);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        100% {
+            transform: scale(2);
+            opacity: 0;
+        }
+    }
+
+    .scan-line {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--electric-indigo), transparent);
+        animation: scan 3s linear infinite;
+    }
+
+    @keyframes scan {
+        0% {
+            top: 0;
+        }
+
+        100% {
+            top: 100%;
+        }
+    }
+
+    .control-card {
+        background: rgba(255, 255, 255, 0.03);
+        padding: 20px;
+        border: 1px solid var(--glass-border);
+    }
+
+    .control-card label {
+        font-size: 0.6rem;
+        letter-spacing: 2px;
+        opacity: 0.4;
+        font-weight: 800;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .control-card select {
+        background: transparent;
+        border: none;
+        color: var(--ivory);
+        font-family: 'Outfit', sans-serif;
+        outline: none;
+        width: 100%;
+        cursor: pointer;
+    }
+</style>
+
+<script>
+    async function startCamera() {
+        const video = document.getElementById('webcam');
+        const placeholder = document.getElementById('camera-placeholder');
+        const overlay = document.getElementById('ar-overlay');
+
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            video.srcObject = stream;
+            video.style.display = 'block';
+            placeholder.style.display = 'none';
+            overlay.style.display = 'block';
+        } catch (err) {
+            alert("Camera access denied. Please allow camera to use the Virtual Studio.");
+        }
+    }
+</script>
+{% endblock %}

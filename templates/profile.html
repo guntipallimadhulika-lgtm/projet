@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - ChromaStyle AI{% endblock %}
+{% block content %}
+<section class="bg-section" style="background: var(--stealth-black); min-height: 100vh; padding-top: 100px;">
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="dash-sidebar reveal">
+            <div class="user-brief">
+                <div class="avatar-circle">
+                    <img src="https://ui-avatars.com/api/?name={{ user.username }}&background=6366f1&color=fff"
+                        alt="Avatar">
+                </div>
+                <h3>{{ user.username }}</h3>
+                <p>{{ user.email }}</p>
+            </div>
+
+            <nav class="vertical-nav">
+                <a href="/profile" class="active">Overview</a>
+                <a href="/scenario1">Analysis</a>
+                <a href="/chat">Chat AI</a>
+                <a href="/scenario2">Studio</a>
+                <a href="/logout">Logout</a>
+            </nav>
+
+            <div class="dash-settings">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-top: 1px solid var(--glass-border);">
+                    <span style="font-size: 0.8rem; opacity: 0.5;">Dark Mode</span>
+                    <div class="toggle"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <div class="dash-main">
+            <header class="dash-header reveal">
+                <h1 style="font-family: 'Syne', sans-serif; font-size: 2.5rem; letter-spacing: -1px;">Digital Identity
+                </h1>
+                <a href="/scenario1" class="dark-btn"
+                    style="border-radius: 100px; padding: 12px 30px; font-size: 0.8rem;">Start Analysis</a>
+            </header>
+
+            <!-- Status Cards -->
+            <div class="status-grid reveal">
+                <div class="status-card glow-card" onclick="window.location.href='/scenario1'">
+                    <i class="icon">✨</i>
+                    <h4>Skin DNA</h4>
+                    <p>Discover your perfect palettes</p>
+                </div>
+                <div class="status-card" onclick="window.location.href='/chat'">
+                    <i class="icon">👤</i>
+                    <h4>The Mentor</h4>
+                    <p>Personalized outfit curation</p>
+                </div>
+                <div class="status-card" onclick="window.location.href='/scenario2'">
+                    <i class="icon">🔍</i>
+                    <h4>Studio</h4>
+                    <p>Experimental visual drips</p>
+                </div>
+            </div>
+
+            <!-- Saved Looks / History -->
+            <div class="history-section reveal">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                    <h2 style="font-family: 'Syne', sans-serif;">Saved Eras</h2>
+                    <span style="font-size: 0.8rem; opacity: 0.5;">Total Logs: {{ history|length }}</span>
+                </div>
+
+                {% if history %}
+                <div class="history-cards">
+                    {% for entry in history %}
+                    <div class="entry-card">
+                        <div class="entry-meta">
+                            <span class="date">{{ entry.created_at.strftime('%Y-%m-%d') }}</span>
+                            <span class="tag">{{ entry.face_shape }} / {{ entry.skin_tone }}</span>
+                        </div>
+                        <div class="recommendation-snippet">
+                            {{ entry.recommendation[:120] }}...
+                        </div>
+                        <a href="/chat" class="chat-link">Discuss this look</a>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <p>Your style library is empty. Let's build your first era together?</p>
+                    <a href="/scenario1" class="dark-btn secondary-btn" style="margin-top: 20px;">Launch Analyzer</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .dashboard-wrapper {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 40px;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 40px;
+    }
+
+    .dash-sidebar {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid var(--glass-border);
+        padding: 40px;
+        height: fit-content;
+        position: sticky;
+        top: 140px;
+    }
+
+    .user-brief {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .avatar-circle {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin: 0 auto 20px;
+        border: 2px solid var(--electric-indigo);
+        padding: 5px;
+    }
+
+    .avatar-circle img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .vertical-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 50px;
+    }
+
+    .vertical-nav a {
+        color: var(--ivory);
+        text-decoration: none;
+        font-size: 0.9rem;
+        opacity: 0.5;
+        transition: 0.3s;
+        padding: 10px 0;
+    }
+
+    .vertical-nav a:hover,
+    .vertical-nav a.active {
+        opacity: 1;
+        color: var(--electric-indigo);
+        transform: translateX(10px);
+    }
+
+    .dash-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+    }
+
+    .status-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-bottom: 60px;
+    }
+
+    .status-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--glass-border);
+        padding: 30px;
+        cursor: pointer;
+        transition: 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .status-card:hover {
+        background: rgba(255, 255, 255, 0.06);
+        transform: translateY(-10px);
+        border-color: var(--electric-indigo);
+    }
+
+    .status-card .icon {
+        font-size: 1.5rem;
+        display: block;
+        margin-bottom: 20px;
+    }
+
+    .status-card h4 {
+        font-family: 'Syne', sans-serif;
+        margin-bottom: 10px;
+    }
+
+    .status-card p {
+        font-size: 0.8rem;
+        opacity: 0.5;
+    }
+
+    .history-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+
+    .entry-card {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid var(--glass-border);
+        padding: 25px;
+        transition: 0.3s;
+    }
+
+    .entry-card:hover {
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .entry-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+    }
+
+    .entry-meta .tag {
+        color: var(--electric-indigo);
+        font-weight: 800;
+    }
+
+    .recommendation-snippet {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        opacity: 0.7;
+        margin-bottom: 20px;
+    }
+
+    .chat-link {
+        font-size: 0.8rem;
+        color: var(--ivory);
+        text-decoration: none;
+        border-bottom: 1px solid var(--ivory);
+        padding-bottom: 3px;
+        transition: 0.3s;
+    }
+
+    .chat-link:hover {
+        color: var(--electric-indigo);
+        border-color: var(--electric-indigo);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 80px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px dashed var(--glass-border);
+    }
+</style>
+{% endblock %}

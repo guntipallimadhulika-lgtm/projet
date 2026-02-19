@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+{% block title %}Style Chat - ChromaStyle AI{% endblock %}
+{% block content %}
+<section class="bg-section"
+    style="background-image: url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=4000&auto=format&fit=crop'); min-height: 100vh; padding-top: 100px;">
+    <div class="chat-container">
+        <!-- Sidebar Style Info -->
+        <div class="chat-sidebar reveal">
+            <span class="section-tag">Styling Profile</span>
+            {% if latest_history %}
+            <div class="profile-stat-mini">
+                <label>Skin Tone</label>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span class="color-dot" style="background: {{ latest_history.skin_hex }};"></span>
+                    <span>{{ latest_history.skin_tone }}</span>
+                </div>
+            </div>
+            <div class="profile-stat-mini">
+                <label>Face Shape</label>
+                <p>{{ latest_history.face_shape }}</p>
+            </div>
+            {% else %}
+            <p style="opacity: 0.5; font-size: 0.8rem;">No analysis yet. <a href="/scenario1"
+                    style="color: var(--electric-indigo);">Scan now</a></p>
+            {% endif %}
+
+            <div style="margin-top: 30px; border-top: 1px solid var(--glass-border); padding-top: 20px;">
+                <span class="section-tag">Context Override</span>
+                <div class="input-group" style="margin-bottom: 15px;">
+                    <label style="font-size: 0.7rem; opacity: 0.5; display: block; margin-bottom: 5px;">SKIN
+                        TONE</label>
+                    <select id="skin-tone-select" class="context-select">
+                        <option value="">Auto / Default</option>
+                        <option value="Fair Warm">Fair (Warm)</option>
+                        <option value="Fair Cool">Fair (Cool)</option>
+                        <option value="Medium Warm">Medium (Warm)</option>
+                        <option value="Medium Cool">Medium (Cool)</option>
+                        <option value="Deep Warm">Deep (Warm)</option>
+                        <option value="Deep Cool">Deep (Cool)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label style="font-size: 0.7rem; opacity: 0.5; display: block; margin-bottom: 5px;">BODY
+                        TYPE</label>
+                    <select id="body-type-select" class="context-select">
+                        <option value="">Auto / Default</option>
+                        <option value="Hourglass">Hourglass</option>
+                        <option value="Pear">Pear / Triangle</option>
+                        <option value="Inverted Triangle">Inverted Triangle</option>
+                        <option value="Rectangle">Rectangle / Athletic</option>
+                        <option value="Apple">Apple / Round</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="margin-top: 50px;">
+                <span class="section-tag">Quick Topics</span>
+                <button class="topic-btn" onclick="suggestTopic('What colors look best on me?')">Best Colors</button>
+                <button class="topic-btn" onclick="suggestTopic('Outfit for a first date?')">Date Night</button>
+                <button class="topic-btn" onclick="suggestTopic('Campus style tips?')">Campus Vibes</button>
+            </div>
+        </div>
+
+        <!-- Chat Main Area -->
+        <div class="chat-main reveal">
+            <div id="chat-messages" class="messages-area">
+                <div class="message ai-message">
+                    <div class="message-bubble">
+                        Hey there! I'm your AI Fashion Mentor. Ready to unlock some elite style today? (〃＾▽＾〃)
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-wrapper">
+                <textarea id="user-input" placeholder="Ask your stylist anything..." rows="1"></textarea>
+                <button id="send-btn" class="send-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .chat-container {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        max-width: 1200px;
+        margin: 0 auto;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(40px);
+        border: 1px solid var(--glass-border);
+        height: 80vh;
+    }
+
+    .chat-sidebar {
+        padding: 40px;
+        border-right: 1px solid var(--glass-border);
+        background: rgba(255, 255, 255, 0.02);
+    }
+
+    .profile-stat-mini {
+        margin-bottom: 25px;
+    }
+
+    .profile-stat-mini label {
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        opacity: 0.4;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .topic-btn {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: 1px solid var(--glass-border);
+        color: var(--ivory);
+        padding: 12px 15px;
+        margin-bottom: 10px;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .topic-btn:hover {
+        background: var(--glass-bg);
+        border-color: var(--electric-indigo);
+    }
+
+    .chat-main {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .messages-area {
+        flex: 1;
+        overflow-y: auto;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .message {
+        max-width: 80%;
+        margin-bottom: 10px;
+    }
+
+    .user-message {
+        align-self: flex-end;
+    }
+
+    .ai-message {
+        align-self: flex-start;
+    }
+
+    .message-bubble {
+        padding: 15px 20px;
+        border-radius: 20px;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    .user-message .message-bubble {
+        background: var(--electric-indigo);
+        color: white;
+        border-bottom-right-radius: 4px;
+    }
+
+    .ai-message .message-bubble {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--glass-border);
+        border-bottom-left-radius: 4px;
+    }
+
+    .chat-input-wrapper {
+        padding: 30px 40px;
+        border-top: 1px solid var(--glass-border);
+        display: flex;
+        gap: 20px;
+        align-items: center;
+    }
+
+    #user-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: var(--ivory);
+        font-size: 1rem;
+        resize: none;
+        outline: none;
+    }
+
+    .send-btn {
+        background: var(--ivory);
+        color: var(--stealth-black);
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .send-btn:hover {
+        transform: scale(1.1);
+    }
+
+    .send-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .context-select {
+        width: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid var(--glass-border);
+        color: var(--ivory);
+        padding: 8px;
+        border-radius: 4px;
+        font-family: 'Outfit', sans-serif;
+        font-size: 0.85rem;
+        outline: none;
+    }
+
+    .context-select:focus {
+        border-color: var(--electric-indigo);
+    }
+</style>
+
+<script>
+    const chatMessages = document.getElementById('chat-messages');
+    const userInput = document.getElementById('user-input');
+    const sendBtn = document.getElementById('send-btn');
+
+    function appendMessage(role, text) {
+        const div = document.createElement('div');
+        div.className = `message ${role}-message`;
+        div.innerHTML = `<div class="message-bubble">${text}</div>`;
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    async function sendMessage() {
+        const message = userInput.value.trim();
+        if (!message) return;
+
+        appendMessage('user', message);
+        userInput.value = '';
+
+        // Add loading indicator
+        const loadingDiv = document.createElement('div');
+        loadingDiv.className = 'message ai-message loading';
+        loadingDiv.innerHTML = '<div class="message-bubble">...</div>';
+        chatMessages.appendChild(loadingDiv);
+
+        try {
+            const skinTone = document.getElementById('skin-tone-select').value;
+            const bodyType = document.getElementById('body-type-select').value;
+
+            const response = await fetch('/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: message,
+                    manual_skin_tone: skinTone,
+                    manual_body_type: bodyType
+                })
+            });
+            const data = await response.json();
+
+            chatMessages.removeChild(loadingDiv);
+            appendMessage('ai', data.response || "Something went wrong.");
+        } catch (e) {
+            chatMessages.removeChild(loadingDiv);
+            appendMessage('ai', "Error connecting to your stylist.");
+        }
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+        }
+    });
+
+    function suggestTopic(text) {
+        userInput.value = text;
+        sendMessage();
+    }
+</script>
+{% endblock %}

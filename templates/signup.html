@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}JOIN THE COLLECTIVE | CHROMASTYLE{% endblock %}
+{% block content %}
+<section class="bg-section"
+    style="background-image: url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=4000&auto=format&fit=crop'); min-height: 100vh; padding-top: 120px;">
+    <div class="auth-wrapper" style="background: transparent;">
+        <div class="auth-container"
+            style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+
+            <div class="auth-info reveal">
+                <span class="section-tag"
+                    style="background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; letter-spacing: 4px; font-size: 0.9rem;">JOIN
+                    THE MOVEMENT</span>
+                <h1
+                    style="font-family: 'Syne', sans-serif; font-size: clamp(4rem, 6vw, 6rem); line-height: 0.9; letter-spacing: -3px; margin: 20px 0;">
+                    INITIALIZE <br>YOUR DNA.</h1>
+                <p style="font-size: 1.2rem; opacity: 0.7; line-height: 1.6; max-width: 450px;">Don't just browse.
+                    Participate. Join the collective to unlock real-time styling, high-fidelity analysis, and a digital
+                    vault for your style evolution.</p>
+            </div>
+
+            <div class="auth-form-container reveal"
+                style="border-radius: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(40px); padding: 80px; border: 1px solid var(--glass-border); box-shadow: 0 50px 100px rgba(0,0,0,0.8);">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                {% for category, message in messages %}
+                <div
+                    style="background: rgba(255,0,0,0.1); color: #ff5555; padding: 15px; border-radius: 4px; border: 1px solid rgba(255,0,0,0.1); margin-bottom: 2rem; font-size: 0.8rem; text-align: center;">
+                    {{ message }}
+                </div>
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
+
+                <form action="/signup" method="POST">
+                    <div style="margin-bottom: 2rem;">
+                        <label
+                            style="display: block; font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; opacity: 0.4; font-weight: 800;">USER
+                            / IDENTITY</label>
+                        <input type="text" name="username" placeholder="Pick your tag..." required
+                            style="border-bottom: 2px solid var(--glass-border); padding: 15px 0; background: transparent; color: var(--ivory); width: 100%; outline: none;">
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <label
+                            style="display: block; font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; opacity: 0.4; font-weight: 800;">VAULT
+                            / EMAIL</label>
+                        <input type="email" name="email" placeholder="you@style.xyz" required
+                            style="border-bottom: 2px solid var(--glass-border); padding: 15px 0; background: transparent; color: var(--ivory); width: 100%; outline: none;">
+                    </div>
+                    <div style="margin-bottom: 3rem;">
+                        <label
+                            style="display: block; font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; opacity: 0.4; font-weight: 800;">SECURITY
+                            PHRASE</label>
+                        <input type="password" name="password" placeholder="••••••••" required
+                            style="border-bottom: 2px solid var(--glass-border); padding: 15px 0; background: transparent; color: var(--ivory); width: 100%; outline: none;">
+                    </div>
+                    <button type="submit" class="dark-btn"
+                        style="border-radius: 0; background: var(--ivory); color: var(--stealth-black); font-weight: 900; letter-spacing: 3px; font-size: 1rem; padding: 25px; width: 100%; border: none;">CREATE
+                        PROFILE</button>
+                </form>
+                <div
+                    style="text-align: center; margin-top: 3rem; font-size: 0.8rem; opacity: 0.5; letter-spacing: 2px;">
+                    ALREADY SCANNED? <a href="/login"
+                        style="color: var(--electric-indigo); text-decoration: none; font-weight: 900; border-bottom: 1px solid var(--electric-indigo); padding-bottom: 5px; margin-left: 10px;">SIGN
+                        IN</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

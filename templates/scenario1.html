@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% block title %}DNA ANALYZER | CHROMASTYLE{% endblock %}
+{% block content %}
+<section class="bg-section"
+    style="background-image: url('https://plus.unsplash.com/premium_photo-1698505302098-7568606af264?q=80&w=4480&auto=format&fit=crop'); min-height: 100vh; padding-top: 120px;">
+    <div class="studio-container reveal">
+        <div class="glass-card-studio">
+            <header style="margin-bottom: 40px; border-bottom: 1px solid var(--glass-border); padding-bottom: 30px;">
+                <span class="section-tag"
+                    style="background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; letter-spacing: 4px;">STEP
+                    01 / ANALYSIS</span>
+                <h1
+                    style="font-family: 'Syne', sans-serif; font-size: 3.5rem; letter-spacing: -2px; line-height: 1; margin: 15px 0;">
+                    SCAN YOUR <br>ESTHETIC DNA.</h1>
+                <p style="opacity: 0.6; font-size: 1rem;">Upload a natural-light photo. Our AI Scrutiny decodes your
+                    visual architecture to build your custom palette.</p>
+            </header>
+
+            <form id="upload-form" style="position: relative;">
+                <div class="upload-zone" id="drop-zone">
+                    <input type="file" id="photo-input" name="photo" accept="image/*" required
+                        style="position: absolute; width: 100%; height: 100%; opacity: 0; cursor: pointer;">
+                    <div id="upload-prompt" style="text-align: center;">
+                        <i style="font-size: 3rem; display: block; margin-bottom: 15px; opacity: 0.3;">📸</i>
+                        <p style="font-weight: 800; letter-spacing: 2px; font-size: 0.8rem;">DRAG OR CLICK TO UPLOAD</p>
+                        <p style="font-size: 0.7rem; opacity: 0.4; margin-top: 5px;">PNG, JPG UP TO 10MB</p>
+                    </div>
+                    <div id="file-preview" style="display: none; width: 100%; height: 100%; object-fit: cover;">
+                        <img id="preview-img" src="#" alt="Preview"
+                            style="width: 100%; height: 100%; object-fit: contain; border-radius: 0;">
+                    </div>
+                </div>
+                <button type="submit" class="dark-btn" id="analyze-btn"
+                    style="width: 100%; margin-top: 30px; border-radius: 0; background: var(--ivory); color: var(--stealth-black); font-weight: 800; padding: 20px; letter-spacing: 2px;">START
+                    SCRUTINY</button>
+            </form>
+
+            <div id="loading"
+                style="display: none; text-align: center; margin-top: 40px; border-top: 1px solid var(--glass-border); padding-top: 40px;">
+                <div class="spinner"></div>
+                <p
+                    style="font-family: 'Syne', sans-serif; letter-spacing: 2px; text-transform: uppercase; font-size: 0.7rem; margin-top: 20px;">
+                    Processing Features via LLaMA 3.3...</p>
+            </div>
+
+            <div id="results"
+                style="display: none; margin-top: 40px; border-top: 1px solid var(--glass-border); padding-top: 40px;">
+                <div style="display: flex; gap: 30px; margin-bottom: 40px;">
+                    <div class="res-mini-card"
+                        style="flex: 1; background: rgba(255,255,255,0.03); padding: 25px; border: 1px solid var(--glass-border);">
+                        <label
+                            style="font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.4;">STRUCTURE</label>
+                        <h3 id="res-face" style="font-family: 'Syne', sans-serif; font-size: 1.5rem; margin-top: 10px;">
+                            --</h3>
+                    </div>
+                    <div class="res-mini-card"
+                        style="flex: 1; background: rgba(255,255,255,0.03); padding: 25px; border: 1px solid var(--glass-border);">
+                        <label
+                            style="font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.4;">PALETTE
+                            DNA</label>
+                        <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+                            <div id="res-skin-preview"
+                                style="width: 25px; height: 25px; border-radius: 50%; border: 1px solid white;"></div>
+                            <h3 id="res-skin" style="font-family: 'Syne', sans-serif; font-size: 1.5rem;">--</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ai-box"
+                    style="background: rgba(0,0,0,0.4); padding: 40px; border: 1px solid var(--electric-indigo); position: relative;">
+                    <span
+                        style="position: absolute; top: -10px; left: 20px; background: var(--electric-indigo); padding: 2px 10px; font-size: 0.6rem; font-weight: 800; letter-spacing: 2px;">AI
+                        MENTOR BRIEFING</span>
+                    <div id="res-ai" style="font-size: 1rem; line-height: 1.7; opacity: 0.9;"></div>
+                </div>
+
+                <button onclick="location.reload()" class="dark-btn secondary-btn"
+                    style="width: 100%; margin-top: 40px; border-radius: 0; padding: 15px;">RE-INITIALIZE
+                    ANALYSIS</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .studio-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .glass-card-studio {
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(50px);
+        border: 1px solid var(--glass-border);
+        padding: 60px;
+        box-shadow: 0 100px 200px rgba(0, 0, 0, 0.8);
+    }
+
+    .upload-zone {
+        height: 300px;
+        border: 2px dashed rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .upload-zone:hover {
+        border-color: var(--electric-indigo);
+        background: rgba(99, 102, 241, 0.05);
+    }
+
+    .spinner {
+        width: 60px;
+        height: 60px;
+        border: 3px solid rgba(255, 255, 255, 0.05);
+        border-top-color: var(--electric-indigo);
+        border-radius: 50%;
+        animation: spin 1s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+        margin: 0 auto;
+    }
+
+    @keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* Markdown Styling for AI Response */
+    #res-ai h3 {
+        font-family: 'Syne', sans-serif;
+        font-size: 1.2rem;
+        margin: 25px 0 10px;
+        color: var(--ivory);
+    }
+
+    #res-ai ul {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    #res-ai li {
+        margin-bottom: 10px;
+        padding-left: 20px;
+        position: relative;
+        font-size: 0.95rem;
+    }
+
+    #res-ai li::before {
+        content: '/';
+        position: absolute;
+        left: 0;
+        color: var(--electric-indigo);
+        font-weight: 800;
+    }
+</style>
+
+<script>
+    const photoInput = document.getElementById('photo-input');
+    const previewImg = document.getElementById('preview-img');
+    const filePreview = document.getElementById('file-preview');
+    const uploadPrompt = document.getElementById('upload-prompt');
+
+    photoInput.addEventListener('change', function () {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                previewImg.src = e.target.result;
+                filePreview.style.display = 'block';
+                uploadPrompt.style.display = 'none';
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+
+    document.getElementById('upload-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('analyze-btn');
+        const loading = document.getElementById('loading');
+        const results = document.getElementById('results');
+        const formData = new FormData();
+        formData.append('photo', photoInput.files[0]);
+
+        btn.style.display = 'none';
+        loading.style.display = 'block';
+        results.style.display = 'none';
+
+        try {
+            const response = await fetch('/scenario1', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await response.json();
+
+            if (data.status === 'success') {
+                document.getElementById('res-face').innerText = data.face_shape.toUpperCase();
+                document.getElementById('res-skin').innerText = data.skin_tone.toUpperCase();
+                document.getElementById('res-skin-preview').style.backgroundColor = data.skin_hex;
+
+                // Simple markdown-ish formatter for headings
+                let formatted = data.recommendation
+                    .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+                    .replace(/^## (.*$)/gim, '<h3>$1</h3>')
+                    .replace(/^\d\. (.*$)/gim, '<li>$1</li>')
+                    .replace(/^\* (.*$)/gim, '<li>$1</li>')
+                    .replace(/^- (.*$)/gim, '<li>$1</li>');
+
+                document.getElementById('res-ai').innerHTML = formatted;
+
+                loading.style.display = 'none';
+                results.style.display = 'block';
+                results.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alert("Error: " + data.error);
+                btn.style.display = 'block';
+            }
+        } catch (err) {
+            alert("Connection error. Stylist is offline.");
+            btn.style.display = 'block';
+        } finally {
+            loading.style.display = 'none';
+        }
+    });
+</script>
+{% endblock %}
